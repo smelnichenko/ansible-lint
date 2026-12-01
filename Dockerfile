@@ -8,8 +8,10 @@ FROM python:3.15-slim@sha256:65a65fc7b30b06cb6df4930fd4650697cb23f4c2698ab81fc87
 # them run (create-environment's seed of Vault) parse JSON with it; gnupg, file, curl: the apt-key-pinned test makes keys
 # and checks a dearmored keyring, fetched as the task fetches it (deploy/ansible/playbooks/tasks/apt-key-pinned.yml);
 # lua5.1: the Argo CD health checks (Lua, run by Argo's gopher-lua - Lua 5.1) evaluated as written in setup-argocd.yml;
-# ruby: ops's Vagrantfile loaded as Vagrant loads it (its host-memory guard hook, scripts/copy-host-guard.sh)
-RUN apt-get update && apt-get install -y --no-install-recommends git jq gnupg file curl lua5.1 ruby && rm -rf /var/lib/apt/lists/*
+# ruby: ops's Vagrantfile loaded as Vagrant loads it (its host-memory guard hook, scripts/copy-host-guard.sh); rsync:
+# setup-volumes.yml's migration copy run for real (sparse files and hard links kept, a missed file found by the second
+# pass) - the volumes harness skipped it without
+RUN apt-get update && apt-get install -y --no-install-recommends git jq gnupg file curl lua5.1 ruby rsync && rm -rf /var/lib/apt/lists/*
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir ansible-lint==26.11.0 ansible-compat==26.11.0 ansible-core==2.22.0 hvac==2.4.0 && \
     ansible-galaxy collection install -p /usr/share/ansible/collections \
