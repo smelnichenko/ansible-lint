@@ -17,7 +17,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
     ansible-galaxy collection install -p /usr/share/ansible/collections \
         ansible.posix:==2.2.2 \
         community.hashi_vault:==7.1.0 \
-        community.general:==13.5.2 \
+        community.general:==14.1.0 \
         kubernetes.core:==6.6.0 \
         gluster.gluster:==1.0.2
 # Readable by any user (plan 128, CI steps non-root): the collections in Ansible's system-wide path, not root's home
