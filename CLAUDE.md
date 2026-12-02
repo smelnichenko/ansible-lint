@@ -20,7 +20,7 @@ If a playbook starts using a new collection, add it here and let Woodpecker rebu
 
 ## Build
 
-Woodpecker CD builds and pushes on every push to `main` (`.woodpecker/cd.yaml`, Kaniko).
+Woodpecker CD on every push to `main` (`.woodpecker/cd.yaml`): rootless BuildKit (ci-tools' `buildkit` image, under the node's `ci-buildkit` AppArmor and seccomp profiles) pushes `:<full sha>`, a smoke runs that image as ops' CI does (uid 1000: ansible-lint, the collections, hvac, the user's name), and only then `:latest` moves to it (ci-tools' `ci-promote-latest`). A manual pipeline on a branch builds and smoke-tests without promoting. Rollback: `crane copy` a good `:<sha>` to `:latest`.
 
 ## Usage
 
