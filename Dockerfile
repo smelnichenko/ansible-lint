@@ -3,7 +3,7 @@
 # suite first. 2026-11-23: Python 3.15, ansible-core 2.22 - ops's suite, ansible-lint, skills and build-hashes pass in
 # this image from ops e9dacc5a (2.22 masks every value a no_log module parameter held, so ops's messages no longer
 # carry a value written to Vault).
-FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
+FROM python:3.15-slim@sha256:41ffdbb4535cfbbf0217721cee1e491b961b3e72f2bd53b5504317a11f3ad381
 # git: ops's unit tests drive its upgrade scripts' merges and tags in throwaway repositories; jq: the scripts some of
 # them run (create-environment's seed of Vault) parse JSON with it; gnupg, file, curl: the apt-key-pinned test makes keys
 # and checks a dearmored keyring, fetched as the task fetches it (deploy/ansible/playbooks/tasks/apt-key-pinned.yml);
