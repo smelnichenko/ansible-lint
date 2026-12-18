@@ -6,7 +6,7 @@ Custom `ansible-lint` image with the project's collections preinstalled. Used by
 
 `git.pmon.dev/schnappy/ansible-lint:latest`
 
-Base: `python:3.13-slim` + `git` + `jq` + `gnupg` + `file` + `curl` + `lua5.1` + `ruby` + `ansible-lint` + `hvac` + collections:
+Base: `python:3.15-slim` + `git` + `jq` + `gnupg` + `file` + `curl` + `lua5.1` + `ruby` + `ansible-lint` + `hvac` + collections:
 
 - `ansible.posix` (ops's `ansible.builtin.mount` and `synchronize` resolve to it)
 - `community.hashi_vault`
@@ -30,7 +30,7 @@ The `ops` repo's `.woodpecker/ci.yaml` runs lint with this image:
 - name: ansible-lint
   image: git.pmon.dev/schnappy/ansible-lint:latest
   commands:
-    - ansible-lint deploy/ansible/
+    - ansible-lint deploy/ansible/playbooks/*.yml --exclude deploy/ansible/roles/
 ```
 
 ## Full Infrastructure Docs
